@@ -1,17 +1,7 @@
-# Maktabah Turats v2 — Perpustakaan Kitab Kuning & Bahtsul Masail AI
+# Maktabah Turats v3 — Perpustakaan Kitab Kuning & Bahtsul Masail AI
 
-Paket lengkap aplikasi Android (Capacitor + GitHub Actions) dan backend **Cloudflare Workers + Gemini API** untuk merangkum jawaban *Bahtsul Masail* secara generatif berdasarkan referensi kitab turats.
-
-## 1. Cara Deploy Backend Cloudflare Workers (`GEMINI_API_KEY`)
-1. Masuk ke dashboard **Cloudflare Workers & Pages** -> **Create Worker**.
-2. Salin isi file `backend-worker/worker.js` ke editor Worker tersebut, lalu klik **Deploy**.
-3. Buka menu **Settings** -> **Variables and Secrets** pada Worker Anda, klik **Add**:
-   - **Type:** Secret
-   - **Variable name:** `GEMINI_API_KEY`
-   - **Value:** Tempel API Key dari Google AI Studio.
-4. Salin URL Worker Anda (contoh: `https://maktabah-turats-ai.username.workers.dev`), masukkan ke menu **Worker & Simpan** di dalam aplikasi, lalu klik **Tes Koneksi Worker**.
-
-## 2. Cara Build APK Android via GitHub Actions
-1. Ekstrak seluruh isi file ZIP ini dan upload ke repository GitHub baru.
-2. Buka tab **Actions** -> jalankan **Build Maktabah Turats APK**.
-3. Unduh file APK pada bagian **Artifacts** (`MaktabahTurats-APK`).
+Paket siap build APK Android (Capacitor + GitHub Actions) dan backend **Cloudflare Workers + Gemini API (`GEMINI_API_KEY`)**:
+- **9 Kitab Bawaan Lintas Fan:** *Fathul Qarib al-Mujib* & *Safinatun Najah* (Fikih), *Matan al-Jurumiyah* & *Nadham al-'Imrithi* (Nahwu), *Tafsir al-Jalalain* (Tafsir), *Al-Arba'in an-Nawawiyah* (Hadis), *Al-Hikam al-'Atha'iyyah* & *Ta'lim al-Muta'allim* (Tasawuf), serta *Nadham Aqidatul Awam* (Tauhid).
+- **Lanjutkan Mengaji Terakhir:** Banner otomatis menyimpan posisi kitab dan halaman terakhir dibaca.
+- **Pencarian Cepat & Lintas Kitab:** Dilengkapi tombol kata kunci cepat (`النية`, `الكلام`, `Tawhid`, `Zikir & Hati`, `Al-Qur'an`) serta tombol **Reset** pada Rak Kitab.
+- **Tanya AI Bahtsul Masail:** Terhubung ke Cloudflare Worker (`backend-worker/worker.js`) dengan `GEMINI_API_KEY` dan dilengkapi tombol **Tes Koneksi Worker**.

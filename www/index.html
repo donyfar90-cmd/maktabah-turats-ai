@@ -37,13 +37,13 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 78px;
+      padding-bottom: 80px;
       transition: background 0.2s, color 0.2s;
     }
     header {
       background: #0F3D3E;
       color: #FDFBF7;
-      padding: 14px 16px;
+      padding: 13px 16px;
       position: sticky;
       top: 0;
       z-index: 50;
@@ -61,19 +61,35 @@
     }
     .brand h1 { font-size: 16px; font-weight: 700; letter-spacing: 0.2px; }
     .brand p { font-size: 11px; color: #D2DFDF; }
-    .header-actions { display: flex; gap: 8px; }
+    .header-actions { display: flex; gap: 6px; }
     .icon-btn {
       background: rgba(255,255,255,0.12);
       border: 1px solid rgba(255,255,255,0.2);
       color: #fff;
-      padding: 6px 10px;
+      padding: 6px 9px;
       border-radius: 8px;
       font-size: 12px;
       cursor: pointer;
     }
-    .container { max-width: 820px; margin: 0 auto; padding: 14px; }
+    .container { max-width: 860px; margin: 0 auto; padding: 14px; }
     .section { display: none; }
     .section.active { display: block; }
+
+    /* Last Read Banner */
+    .last-read-banner {
+      background: linear-gradient(135deg, #0F3D3E 0%, #195658 100%);
+      color: #FDFBF7;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-left: 4px solid #C59B27;
+    }
+    .last-read-banner small { color: #D5E4E4; font-size: 11px; display: block; }
+    .last-read-banner strong { font-size: 13.5px; display: block; margin-top: 2px; }
 
     .search-box { display: flex; gap: 8px; margin-bottom: 10px; }
     .search-box input {
@@ -128,7 +144,7 @@
       border-radius: 14px; padding: 20px 18px; margin-bottom: 12px;
     }
     .page-header {
-      display: flex; justify-content: space-between; align-items: center;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
       border-bottom: 1px dashed var(--border); padding-bottom: 8px; margin-bottom: 14px;
       font-size: 12px; color: var(--text-muted);
     }
@@ -158,7 +174,6 @@
       line-height: 1.9; margin: 6px 0;
     }
 
-    /* AI Chat & Bahtsul Masail */
     .ai-status-bar {
       display: flex; justify-content: space-between; align-items: center;
       background: var(--surface-alt); padding: 8px 12px; border-radius: 8px;
@@ -172,7 +187,7 @@
     .chat-box { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
     .msg {
       padding: 12px 14px; border-radius: 12px; font-size: 13.5px; line-height: 1.65;
-      max-width: 94%; word-wrap: break-word;
+      max-width: 95%; word-wrap: break-word;
     }
     .msg.user { background: var(--primary); color: #fff; align-self: flex-end; }
     .msg.ai { background: var(--surface); border: 1px solid var(--border); align-self: flex-start; }
@@ -197,12 +212,12 @@
     .nav-item {
       background: none; border: none; color: var(--text-muted);
       font-size: 11px; font-weight: 600; display: flex; flex-direction: column;
-      align-items: center; gap: 3px; cursor: pointer; padding: 4px 10px;
+      align-items: center; gap: 3px; cursor: pointer; padding: 4px 8px;
     }
     .nav-item.active { color: var(--primary); }
     .nav-icon { font-size: 18px; }
 
-    textarea, input[type="text"] {
+    textarea, input[type="text"], select {
       width: 100%; padding: 10px; border-radius: 8px;
       border: 1px solid var(--border); background: var(--surface);
       color: var(--text); font-family: inherit; font-size: 13.5px; margin-bottom: 8px;
@@ -210,7 +225,11 @@
     .code-preview {
       background: #0F172A; color: #E2E8F0; padding: 10px; border-radius: 8px;
       font-family: monospace; font-size: 11.5px; overflow-x: auto;
-      max-height: 210px; margin-top: 8px; white-space: pre;
+      max-height: 200px; margin-top: 8px; white-space: pre;
+    }
+    .empty-state {
+      text-align: center; padding: 24px 14px; background: var(--surface);
+      border: 1px dashed var(--border); border-radius: 12px;
     }
   </style>
 </head>
@@ -221,7 +240,7 @@
     <div class="brand-badge">م</div>
     <div>
       <h1>Maktabah Turats</h1>
-      <p>Khazanah Kitab Kuning & Bahtsul Masail AI</p>
+      <p id="headerSubtitle">Fikih • Nahwu • Tafsir • Hadis • Tasawuf</p>
     </div>
   </div>
   <div class="header-actions">
@@ -235,8 +254,17 @@
 
   <!-- TAB 1: RAK KITAB -->
   <section id="tab-library" class="section active">
+    <div class="last-read-banner" id="lastReadBanner">
+      <div>
+        <small>Lanjutkan Mengaji Terakhir</small>
+        <strong id="lastReadTitle">Fathul Qarib al-Mujib • Hal. 1</strong>
+      </div>
+      <button class="btn btn-gold" onclick="resumeLastRead()">Lanjut Baca ▶</button>
+    </div>
+
     <div class="search-box">
-      <input type="text" id="kitabFilterInput" placeholder="Cari judul kitab atau pengarang..." oninput="renderLibrary()" />
+      <input type="text" id="kitabFilterInput" placeholder="Cari judul kitab, pengarang, atau fan..." oninput="renderLibrary()" />
+      <button class="btn" onclick="resetLibraryFilter()">Reset</button>
     </div>
     <div class="chips" id="fanChips"></div>
     <div class="kitab-grid" id="kitabGrid"></div>
@@ -267,16 +295,23 @@
     <div class="card" style="margin-bottom:12px;">
       <h3 style="font-size:15px; margin-bottom:6px;">Pencarian Ibarat & Terjemah Lintas Kitab</h3>
       <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
-        Mendukung pencarian teks Arab (otomatis mengabaikan harakat) maupun kata kunci terjemahan Indonesia.
+        Ketik kata Arab (gundul maupun berharakat) atau kata kunci Indonesia. Klik salah satu chip cepat di bawah:
       </p>
+      <div class="prompt-samples" style="margin-bottom:8px;">
+        <button class="sample-chip" onclick="quickSearch('النية')">النية (Niat)</button>
+        <button class="sample-chip" onclick="quickSearch('الكلام')">الكلام (Kalam)</button>
+        <button class="sample-chip" onclick="quickSearch('توحيد')">Tawhid</button>
+        <button class="sample-chip" onclick="quickSearch('zikir')">Zikir & Hati</button>
+        <button class="sample-chip" onclick="quickSearch('القرآن')">Al-Qur'an</button>
+      </div>
       <div class="search-box" style="margin-bottom:0;">
-        <input type="text" id="globalSearchInput" placeholder="Contoh: الطهارة, النية, niat, air, kalam..." oninput="runGlobalSearch()" />
+        <input type="text" id="globalSearchInput" placeholder="Cari ibarat Arab atau terjemahan..." oninput="runGlobalSearch()" />
       </div>
     </div>
     <div id="globalSearchResults"></div>
   </section>
 
-  <!-- TAB 4: TANYA AI BAHTSUL MASAIL (CLOUDFLARE WORKER + GEMINI API) -->
+  <!-- TAB 4: TANYA AI BAHTSUL MASAIL -->
   <section id="tab-ai" class="section">
     <div class="card" style="margin-bottom:12px;">
       <div class="ai-status-bar">
@@ -286,35 +321,35 @@
 
       <h3 style="font-size:15px; margin-bottom:4px;">Tanya AI (Ta'bir & Bahtsul Masail)</h3>
       <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
-        Menggabungkan pencarian kitab lokal dengan <b>Gemini API via Cloudflare Workers</b> untuk merangkum rumusan jawaban, ibarat Arab, dan maraji'.
+        Menarik rujukan kitab lokal lalu merangkum rumusan jawaban, ibarat Arab, dan maraji' melalui <b>Cloudflare Workers + Gemini API</b>.
       </p>
 
       <div class="prompt-samples">
-        <button class="sample-chip" onclick="useSampleQuestion('Bagaimana hukum dan waktu niat saat berwudhu menurut Fathul Qarib?')">Hukum niat wudhu</button>
-        <button class="sample-chip" onclick="useSampleQuestion('Sebutkan 7 macam air yang sah untuk bersuci beserta ibaratnya!')">7 macam air suci</button>
-        <button class="sample-chip" onclick="useSampleQuestion('Apa definisi kalam dan pembagian kalimat dalam Matan Jurumiyah?')">Definisi kalam Jurumiyah</button>
-        <button class="sample-chip" onclick="useSampleQuestion('Apa maksud wajib menuntut ilmu hal dalam Ta'lim Muta'allim?')">Kewajiban ilmu hal</button>
+        <button class="sample-chip" onclick="useSampleQuestion('Bagaimana hukum dan waktu niat dalam wudhu?')">Hukum niat wudhu</button>
+        <button class="sample-chip" onclick="useSampleQuestion('Apa definisi kalam dan pembagian kalimat dalam Jurumiyah?')">Kalam Jurumiyah</button>
+        <button class="sample-chip" onclick="useSampleQuestion('Bagaimana sifat wajib Allah dan maknanya dalam Aqidatul Awam?')">Sifat wajib Allah</button>
+        <button class="sample-chip" onclick="useSampleQuestion('Apa pesan utama Hikam tentang berserah diri kepada Allah?')">Hikam & tawakal</button>
       </div>
 
       <div class="chat-box" id="aiChatBox">
         <div class="msg ai">
-          Assalamu'alaikum. Ajukan persoalan fikih, nahwu, atau akhlak. Jika <b>Cloudflare Worker URL</b> sudah diisi di tab <b>Simpan</b>, jawaban akan dirangkum secara generatif oleh Gemini API lengkap dengan rumusan Bahtsul Masail dan ibarat Arab.
+          Assalamu'alaikum. Silakan ajukan pertanyaan fikih, nahwu, tafsir, hadis, atau tasawuf. Pastikan URL Cloudflare Worker sudah disimpan di tab <b>Worker & Simpan</b> untuk jawaban generatif Gemini AI.
         </div>
       </div>
 
       <div class="search-box" style="margin-bottom:0;">
-        <input type="text" id="aiQuestionInput" placeholder="Tulis persoalan Bahtsul Masail / tanya ibarat..." onkeydown="if(event.key==='Enter') askAI()" />
+        <input type="text" id="aiQuestionInput" placeholder="Tulis pertanyaan Bahtsul Masail..." onkeydown="if(event.key==='Enter') askAI()" />
         <button class="btn btn-primary" onclick="askAI()">Kirim</button>
       </div>
     </div>
   </section>
 
-  <!-- TAB 5: PENGATURAN WORKER, BOOKMARK & IMPORT KITAB -->
+  <!-- TAB 5: PENGATURAN WORKER, BOOKMARK & KELOLA KITAB -->
   <section id="tab-saved" class="section">
     <div class="card" style="margin-bottom:12px; border-left:4px solid var(--primary);">
       <h3 style="font-size:15px; margin-bottom:6px;">Koneksi Cloudflare Workers + Gemini API</h3>
       <p style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">
-        Deploy file <code>backend-worker/worker.js</code> ke Cloudflare Workers, tambahkan secret <code>GEMINI_API_KEY</code>, lalu tempel URL Worker Anda di bawah ini:
+        Deploy <code>backend-worker/worker.js</code> ke Cloudflare Workers, set secret <code>GEMINI_API_KEY</code>, lalu tempel URL Worker Anda:
       </p>
       <input type="text" id="workerUrlInput" placeholder="https://maktabah-turats-ai.username.workers.dev" />
       <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
@@ -331,16 +366,21 @@
       <div id="bookmarkList" style="font-size:13px; color:var(--text-muted);">Belum ada halaman yang ditandai.</div>
     </div>
 
-    <div class="card">
-      <h3 style="font-size:15px; margin-bottom:6px;">Tambah / Import Kitab Baru (JSON)</h3>
+    <div class="card" style="margin-bottom:12px;">
+      <h3 style="font-size:15px; margin-bottom:6px;">Manajemen Koleksi Kitab Bawaan</h3>
       <p style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">
-        Tambahkan kitab turats baru secara mandiri dalam format JSON dan tersimpan offline di perangkat.
+        Total kitab aktif di perangkat: <b id="totalKitabCount">0</b> kitab (Fikih, Nahwu, Tafsir, Hadis, Tasawuf, Tauhid, Akhlak).
       </p>
-      <textarea id="importJsonInput" rows="4" placeholder='{"id":"safinah","arab":"سفينة النجاة","latin":"Safinatun Najah","pengarang":"Syekh Salim bin Sumair","fan":"Fikih","pages":[{"hal":1,"bab":"Rukun Islam","arab":"أَرْكَانُ الْإِسْلَامِ خَمْسَةٌ...","makna":"Utawi piro-piro rukune Islam iku ono limo...","terjemah":"Rukun Islam ada lima..."}]}'></textarea>
-      <div style="display:flex; gap:8px;">
-        <button class="btn btn-primary" onclick="importKitabJson()">Import Kitab</button>
-        <button class="btn" onclick="exportDatabase()">Backup JSON</button>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="restoreDefaultKitabs()">Muat Ulang Semua Kitab Bawaan</button>
+        <button class="btn" onclick="exportDatabase()">Export / Backup JSON</button>
       </div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:15px; margin-bottom:6px;">Import Kitab Tambahan (JSON)</h3>
+      <textarea id="importJsonInput" rows="4" placeholder='{"id":"safinah","arab":"سفينة النجاة","latin":"Safinatun Najah","pengarang":"Syekh Salim bin Sumair","fan":"Fikih","pages":[{"hal":1,"bab":"Rukun Islam","arab":"أَرْكَانُ الْإِسْلَامِ خَمْسَةٌ...","makna":"Utawi piro-piro rukune Islam iku ono limo...","terjemah":"Rukun Islam ada lima..."}]}'></textarea>
+      <button class="btn btn-primary" onclick="importKitabJson()">Import Kitab</button>
     </div>
   </section>
 
@@ -416,14 +456,30 @@ const DEFAULT_KITAB = [
         bab: "كتاب الطهارة — أقسام المياه",
         arab: "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ. الْحَمْدُ لِلَّهِ تَبَرُّكًا بِفَاتِحَةِ الْكِتَابِ الْعَزِيزِ. (كِتَابُ أَحْكَامِ الطَّهَارَةِ) الْمِيَاهُ الَّتِي يَجُوزُ التَّطْهِيرُ بِهَا سَبْعُ مِيَاهٍ: مَاءُ السَّمَاءِ وَمَاءُ الْبَحْرِ وَمَاءُ النَّهْرِ وَمَاءُ الْبِئْرِ وَمَاءُ الْعَيْنِ وَمَاءُ الثَّلْجِ وَمَاءُ الْبَرَدِ.",
         makna: "Ngawiti ingsun kelawan nyebut asmane Allah kang Maha Welas tur Maha Asih. Utawi piro-piro banyu kang wenang opo sesuci kelawan banyu iku pitu piro-piro banyu: banyu udan, banyu segoro, banyu bengawan, banyu sumur, banyu sumber, banyu salju, lan banyu embun.",
-        terjemah: "Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang. Air yang sah digunakan untuk bersuci ada tujuh macam: air hujan, air laut, air sungai, air sumur, air mata air, air salju, dan air embun."
+        terjemah: "Air yang sah digunakan untuk bersuci ada tujuh macam: air hujan, air laut, air sungai, air sumur, air mata air, air salju, dan air embun."
       },
       {
         hal: 2,
         bab: "فروض الوضوء",
         arab: "(فَصْلٌ) وَفُرُوضُ الْوُضُوءِ سِتَّةُ أَشْيَاءَ: أَحَدُهَا النِّيَّةُ عِنْدَ غَسْلِ الْوَجْهِ، وَحَقِيقَةُ النِّيَّةِ شَرْعًا قَصْدُ الشَّيْءِ مُقْتَرِنًا بِفِعْلِهِ، فَإِنْ تَرَاخَى عَنْهُ سُمِّيَ عَزْمًا. وَالثَّانِي غَسْلُ الْوَجْهِ، وَالثَّالِثُ غَسْلُ الْيَدَيْنِ إِلَى الْمِرْفَقَيْنِ.",
         makna: "Utawi piro-piro fardhune wudhu iku enem piro-piro perkoro: utawi kang awal iku niat naliko mbasuh rai, utawi hakekate niat mungguh syara' iku nejo sewiji-wiji hale dibarengi kelawan penggaweane sewiji-wiji.",
-        terjemah: "Fardhu (rukun) wudhu ada enam perkara: Pertama, niat ketika membasuh wajah. Hakikat niat menurut syariat adalah menyengaja sesuatu bersamaan dengan pelaksanaannya; jika didahulukan sebelum perbuatan maka disebut azam. Kedua, membasuh wajah. Ketiga, membasuh kedua tangan hingga siku."
+        terjemah: "Fardhu wudhu ada enam: Pertama, niat ketika membasuh wajah. Hakikat niat menurut syariat adalah menyengaja sesuatu bersamaan dengan pelaksanaannya; jika mendahului perbuatan maka disebut azam. Kedua, membasuh wajah. Ketiga, membasuh kedua tangan hingga siku."
+      }
+    ]
+  },
+  {
+    id: "safinatun-najah",
+    arab: "سفينة النجاة",
+    latin: "Safinatun Najah",
+    pengarang: "Syekh Salim bin Sumair al-Hadlrami",
+    fan: "Fikih",
+    pages: [
+      {
+        hal: 1,
+        bab: "أركان الإسلام وشروط الصلاة",
+        arab: "أَرْكَانُ الْإِسْلَامِ خَمْسَةٌ: شَهَادَةُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ، وَإِقَامُ الصَّلَاةِ، وَإِيتَاءُ الزَّكَاةِ، وَصَوْمُ رَمَضَانَ، وَحَجُّ الْبَيْتِ مَنِ اسْتَطَاعَ إِلَيْهِ سَبِيلًا.",
+        makna: "Utawi piro-piro rukune Islam iku ono limo: nyekseni saktemene ora ono pangeran kang haq den sembah anging Allah lan saktemene Kanjeng Nabi Muhammad iku utusane Allah, ngedegake sholat, aweh zakat, poso wulan Ramadhan, lan munggah haji maring Baitullah sopo wonge kang kuoso maring dalan.",
+        terjemah: "Rukun Islam ada lima: bersaksi bahwa tiada tuhan yang berhak disembah selain Allah dan Muhammad adalah utusan Allah, mendirikan shalat, menunaikan zakat, berpuasa Ramadhan, dan haji ke Baitullah bagi yang mampu."
       }
     ]
   },
@@ -439,30 +495,46 @@ const DEFAULT_KITAB = [
         bab: "باب الكلام",
         arab: "الْكَلَامُ: هُوَ اللَّفْظُ الْمُرَكَّبُ الْمُفِيدُ بِالْوَضْعِ. وَأَقْسَامُهُ ثَلَاثَةٌ: اسْمٌ وَفِعْلٌ وَحَرْفٌ جَاءَ لِمَعْنًى.",
         makna: "Utawi kalam iku lafadz kang den susun kang maedahi kelawan sengojo (boso Arab). Utawi piro-piro bageane kalam iku telu: kalimat isim, lan kalimat fi'il, lan kalimat huruf kang teko opo huruf krono nuduhake makna.",
-        terjemah: "Kalam adalah lafadz yang tersusun, yang memberikan pemahaman (faedah) sempurna, dan disengaja menggunakan bahasa Arab. Pembagian kalimat ada tiga: Isim (kata benda), Fi'il (kata kerja), dan Huruf yang memiliki makna."
+        terjemah: "Kalam adalah lafadz yang tersusun, memberikan faedah sempurna, dan disengaja memakai bahasa Arab. Pembagiannya tiga: Isim, Fi'il, dan Huruf yang datang karena suatu makna."
       },
       {
         hal: 2,
         bab: "علامات الاسم",
         arab: "فَالِاسْمُ يُعْرَفُ بِالْخَفْضِ وَالتَّنْوِينِ وَدُخُولِ الْأَلِفِ وَاللَّامِ وَحُرُوفِ الْخَفْضِ، وَهِيَ: مِنْ وَإِلَى وَعَنْ وَعَلَى وَفِي وَرُبَّ وَالْبَاءُ وَالْكَافُ وَاللَّامُ.",
         makna: "Mongko utawi kalimat isim iku den weruhi kelawan i'rob khofadh (jer), lan tanwin, lan manjing alif lam, lan piro-piro huruf khofadh.",
-        terjemah: "Kalimat Isim dapat dikenali dengan adanya khafadh (kasrah/jer), tanwin, masuknya alif dan lam (Al), serta huruf-huruf khafadh yaitu: min, ila, 'an, 'ala, fi, rubba, ba', kaf, dan lam."
+        terjemah: "Isim dapat dikenali dengan khafadh (jer), tanwin, kemasukan alif-lam, serta huruf-huruf khafadh: min, ila, 'an, 'ala, fi, rubba, ba', kaf, dan lam."
       }
     ]
   },
   {
-    id: "talim-mutaallim",
-    arab: "تعليم المتعلم طريق التعلم",
-    latin: "Ta'lim al-Muta'allim",
-    pengarang: "Syekh Burhanuddin az-Zarnuji",
-    fan: "Akhlak",
+    id: "imriti",
+    arab: "نظم العمريطي",
+    latin: "Nadham al-'Imrithi",
+    pengarang: "Syekh Syarafuddin Yahya al-'Imrithi",
+    fan: "Nahwu",
     pages: [
       {
         hal: 1,
-        bab: "فصل في ماهية العلم والفقه وفضله",
-        arab: "قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ وَمُسْلِمَةٍ. وَاعْلَمْ بِأَنَّهُ لَا يُفْتَرَضُ عَلَى كُلِّ مُسْلِمٍ طَلَبُ كُلِّ عِلْمٍ، بَلْ يُفْتَرَضُ عَلَيْهِ طَلَبُ عِلْمِ الْحَالِ كَمَا يُقَالُ: أَفْضَلُ الْعِلْمِ عِلْمُ الْحَالِ وَأَفْضَلُ الْعَمَلِ حِفْظُ الْحَالِ.",
-        makna: "Dawuh sopo Kanjeng Nabi SAW: Utawi nuntut ilmu iku den fardhuake ingatase saben-saben wong Islam lanang lan wadon. Lan weruho sira saktemene ora den fardhuake nuntut sekabehane ilmu, balik den fardhuake nuntut ilmu hal (ilmu kang dibutuhake naliko nglakoni ibadah/muamalah).",
-        terjemah: "Rasulullah SAW bersabda: Menuntut ilmu itu wajib bagi setiap muslim laki-laki dan perempuan. Ketahuilah bahwa tidak wajib menuntut semua cabang ilmu, melainkan wajib menuntut ilmu hal (ilmu yang berkaitan langsung dengan kewajiban yang sedang dijalani)."
+        bab: "مقدمة النظم والكلام",
+        arab: "فَاللَّفْظُ ذُو الْإِفَادَةِ الْكَلَامُ # وَحَيْثُ مِنْ وَضْعٍ لِذَاكَ دَامُوا # وَقَسَّمُوهُ لِاسْمٍ وَفِعْلٍ ثُمَّ # حَرْفٍ بِمَعْنَى كَالْهَلِ وَثُمَّ",
+        makna: "Mongko utawi lafadz kang duweni faedah iku den arani kalam, naliko saking sengojo (wadha') iku netepi ulama nahwu. Lan mbagi ulama nahwu ing kalam maring isim lan fi'il, nuli huruf kang duweni makna koyo lafadz hal lan tsumma.",
+        terjemah: "Lafadz yang berfaedah disebut kalam apabila memenuhi unsur wadha' (sengaja/bahasa Arab). Ulama membaginya menjadi isim, fi'il, lalu huruf bermakna seperti hal dan tsumma."
+      }
+    ]
+  },
+  {
+    id: "tafsir-jalalain",
+    arab: "تفسير الجلالين",
+    latin: "Tafsir al-Jalalain",
+    pengarang: "Imam Jalaluddin al-Mahalli & as-Suyuthi",
+    fan: "Tafsir",
+    pages: [
+      {
+        hal: 1,
+        bab: "سورة الفاتحة — الآية ١-٢",
+        arab: "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ. الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ. أَيْ الثَّنَاءُ عَلَيْهِ بِمَا هُوَ لَهُ أَهْلٌ وَالْأَلِفُ وَاللَّامُ لِاسْتِغْرَاقِ جَمِيعِ مَحَامِدِ الْخَلْقِ، وَالرَّبُّ الْمَالِكُ وَالْعَالَمِينَ جَمْعُ عَالَمٍ وَهُوَ كُلُّ مَا سِوَى اللَّهِ مِنْ أَصْنَافِ الْمَخْلُوقَاتِ.",
+        makna: "Tegese utawi puji iku tetep kagungane Allah kelawan perkoro kang ono opo Allah iku maring puji ahli. Utawi alif lan lam iku krono ngeliputi sekabehane puji-pujian. Utawi Robb iku kang nduweni, lan al-Alamin iku jamake lafadz alam, tegese sekabehane perkoro sakliyane Allah.",
+        terjemah: "Segala puji bagi Allah, Tuhan seluruh alam: yakni pujian kepada-Nya dengan sifat yang layak bagi-Nya; alif-lam mencakup seluruh pujian; Rabb berarti Pemilik/Pengatur; dan alam mencakup seluruh makhluk selain Allah."
       }
     ]
   },
@@ -478,7 +550,69 @@ const DEFAULT_KITAB = [
         bab: "الحديث الأول: الأعمال بالنيات",
         arab: "عَنْ أَمِيرِ الْمُؤْمِنِينَ أَبِي حَفْصٍ عُمَرَ بْنِ الْخَطَّابِ رَضِيَ اللَّهُ عَنْهُ قَالَ: سَمِعْتُ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَقُولُ: إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى.",
         makna: "Den riwayatake saking Amirul Mu'minin Umar bin Khattab RA dawuh sopo Umar: Krungu ingsun ing Rasulullah SAW dawuh sopo Rasul: Anging pestine sah lan sempurnane piro-piro amal iku kelawan piro-piro niat.",
-        terjemah: "Dari Amirul Mukminin Abu Hafsh Umar bin al-Khattab RA, ia berkata: Aku mendengar Rasulullah SAW bersabda: Sesungguhnya setiap amal perbuatan tergantung pada niatnya, dan setiap orang hanya mendapatkan sesuai dengan apa yang ia niatkan."
+        terjemah: "Dari Amirul Mukminin Umar bin al-Khattab RA, ia berkata: Aku mendengar Rasulullah SAW bersabda: Sesungguhnya amal perbuatan tergantung pada niatnya, dan setiap orang hanya mendapatkan sesuai dengan apa yang ia niatkan."
+      },
+      {
+        hal: 2,
+        bab: "الحديث الثاني: الإسلام والإيمان والإحسان",
+        arab: "قَالَ: فَأَخْبِرْنِي عَنِ الْإِحْسَانِ. قَالَ: أَنْ تَعْبُدَ اللَّهَ كَأَنَّكَ تَرَاهُ، فَإِنْ لَمْ تَكُنْ تَرَاهُ فَإِنَّهُ يَرَاكَ.",
+        makna: "Dawuh sopo malaikat Jibril: Mongko ngabarna sira maring ingsun saking ihsan. Dawuh sopo Kanjeng Nabi: Ihsan iku yen nyembah sira ing Allah seakan-akan sira iku ningali ing Allah, mongko lamun ora ono sira iku ningali ing Allah mongko saktemene Allah iku ningali ing sira.",
+        terjemah: "Malaikat bertanya: Beritahukan kepadaku tentang ihsan. Nabi menjawab: Engkau menyembah Allah seolah-olah engkau melihat-Nya; jika engkau tidak melihat-Nya, maka sesungguhnya Dia melihatmu."
+      }
+    ]
+  },
+  {
+    id: "al-hikam",
+    arab: "الحكم العطائية",
+    latin: "Al-Hikam al-'Atha'iyyah",
+    pengarang: "Syekh Ibnu Atha'illah as-Sakandari",
+    fan: "Tasawuf",
+    pages: [
+      {
+        hal: 1,
+        bab: "حكمة في الرجاء والتدبير والعمل",
+        arab: "مِنْ عَلَامَاتِ الِاعْتِمَادِ عَلَى الْعَمَلِ: نُقْصَانُ الرَّجَاءِ عِنْدَ وُجُودِ الزَّلَلِ.",
+        makna: "Setengahe saking piro-piro tondone wong kang nyandak (ngandelake) ingatase amal: iku kurangane pengarep-arep (roja') naliko anane kepleset (dosa).",
+        terjemah: "Di antara tanda seseorang masih bergantung pada amalnya sendiri adalah berkurangnya harapan (raja') kepada rahmat Allah ketika ia tergelincir melakukan kesalahan."
+      },
+      {
+        hal: 2,
+        bab: "حكمة في إراحة القلب من التدبير",
+        arab: "أَرِحْ نَفْسَكَ مِنَ التَّدْبِيرِ، فَمَا قَامَ بِهِ غَيْرُكَ عَنْكَ لَا تَقُمْ بِهِ لِنَفْسِكَ.",
+        makna: "Ngleremna sira ing awakira saking ngatur-ngatur (tadbir), mongko perkoro kang wis jumeneng kelawan liyane sira saking awakira mongko ojo jumeneng sira kelawan perkoro krono awakira.",
+        terjemah: "Tenangkan dirimu dari sibuk mengatur urusan (tadbir); sebab apa yang telah diuruskan oleh selain dirimu untukmu, tidak perlu engkau paksakan mengaturnya sendiri."
+      }
+    ]
+  },
+  {
+    id: "ta'lim-muta'allim",
+    arab: "تعليم المتعلم طريق التعلم",
+    latin: "Ta'lim al-Muta'allim",
+    pengarang: "Syekh Burhanuddin az-Zarnuji",
+    fan: "Tasawuf",
+    pages: [
+      {
+        hal: 1,
+        bab: "فصل في ماهية العلم وفضل علم الحال",
+        arab: "طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ وَمُسْلِمَةٍ. أَفْضَلُ الْعِلْمِ عِلْمُ الْحَالِ وَأَفْضَلُ الْعَمَلِ حِفْظُ الْحَالِ.",
+        makna: "Utawi nuntut ilmu iku den fardhuake ingatase saben-saben wong Islam lanang lan wadon. Utawi utamane ilmu iku ilmu hal lan utamane amal iku ngreksa hal.",
+        terjemah: "Menuntut ilmu wajib bagi setiap muslim dan muslimah. Ilmu yang paling utama adalah ilmu hal (ilmu yang dibutuhkan saat beramal), dan amal yang paling utama adalah menjaga hal tersebut."
+      }
+    ]
+  },
+  {
+    id: "aqidatul-awam",
+    arab: "عقيدة العوام",
+    latin: "Nadham Aqidatul Awam",
+    pengarang: "Syekh Ahmad al-Marzuqi",
+    fan: "Tauhid",
+    pages: [
+      {
+        hal: 1,
+        bab: "مقدمة العقيدة والصفات الواجبة",
+        arab: "أَبْدَأُ بِاسْمِ اللَّهِ وَالرَّحْمَنِ # وَبِالرَّحِيمِ دَائِمِ الْإِحْسَانِ # فَاللَّهُ مَوْجُودٌ قَدِيمٌ بَاقِي # مُخَالِفٌ لِلْخَلْقِ بِالْإِطْلَاقِ",
+        makna: "Angawiti ingsun kelawan asmane Allah lan dzat kang Maha Welas lan kelawan dzat kang Maha Asih kang langgeng kasaenane. Mongko utawi Allah iku maujud, qodim, baqi, lan nyulayani maring makhluk kelawan mutlak.",
+        terjemah: "Aku memulai dengan menyebut nama Allah, Ar-Rahman dan Ar-Rahim yang senantiasa melimpahkan kebaikan. Allah itu Maujud (ada), Qadim (terdahulu), Baqi (kekal), dan berbeda secara mutlak dengan seluruh makhluk."
       }
     ]
   }
@@ -486,10 +620,15 @@ const DEFAULT_KITAB = [
 
 let kitabs = JSON.parse(localStorage.getItem("turats_kitabs")) || DEFAULT_KITAB;
 let bookmarks = JSON.parse(localStorage.getItem("turats_bookmarks")) || [];
+let lastRead = JSON.parse(localStorage.getItem("turats_last_read")) || {
+  kitabId: kitabs[0].id,
+  pageIdx: 0
+};
+
 let state = {
   selectedFan: "Semua",
-  activeKitabId: kitabs[0].id,
-  activePageIdx: 0,
+  activeKitabId: lastRead.kitabId || kitabs[0].id,
+  activePageIdx: lastRead.pageIdx || 0,
   showHarakat: true,
   showMakna: true,
   arabSize: 26,
@@ -498,6 +637,25 @@ let state = {
 
 document.getElementById("workerUrlInput").value = state.workerUrl;
 updateAiStatusBadge();
+updateKitabStats();
+
+function updateKitabStats() {
+  const el = document.getElementById("totalKitabCount");
+  if (el) el.innerText = kitabs.length;
+  updateLastReadBanner();
+}
+
+function updateLastReadBanner() {
+  const k = kitabs.find(item => item.id === lastRead.kitabId) || kitabs[0];
+  const p = (k && k.pages[lastRead.pageIdx]) || (k && k.pages[0]);
+  if (k && p) {
+    document.getElementById("lastReadTitle").innerText = `${k.latin} (${k.fan}) • Hal. ${p.hal}`;
+  }
+}
+
+function resumeLastRead() {
+  openKitab(lastRead.kitabId || kitabs[0].id, lastRead.pageIdx || 0);
+}
 
 function updateAiStatusBadge() {
   const badge = document.getElementById("aiModeBadge");
@@ -530,12 +688,26 @@ function formatMarkdownToHtml(text) {
 function switchTab(tabName) {
   document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
   document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
-  document.getElementById(`tab-${tabName}`).classList.add("active");
+  const target = document.getElementById(`tab-${tabName}`);
+  if (target) target.classList.add("active");
   const navBtn = document.getElementById(`nav-${tabName}`);
   if (navBtn) navBtn.classList.add("active");
 
+  if (tabName === "library") {
+    renderLibrary();
+    updateLastReadBanner();
+  }
   if (tabName === "reader") renderReader();
-  if (tabName === "saved") renderBookmarks();
+  if (tabName === "saved") {
+    renderBookmarks();
+    updateKitabStats();
+  }
+}
+
+function resetLibraryFilter() {
+  state.selectedFan = "Semua";
+  document.getElementById("kitabFilterInput").value = "";
+  renderLibrary();
 }
 
 function renderLibrary() {
@@ -545,14 +717,28 @@ function renderLibrary() {
     `<button class="chip ${state.selectedFan === f ? 'active' : ''}" onclick="setFan('${f}')">${f}</button>`
   ).join("");
 
-  const q = document.getElementById("kitabFilterInput").value.toLowerCase();
+  const q = document.getElementById("kitabFilterInput").value.trim().toLowerCase();
   const filtered = kitabs.filter(k => {
     const matchFan = state.selectedFan === "Semua" || k.fan === state.selectedFan;
-    const matchText = k.latin.toLowerCase().includes(q) || k.arab.includes(q) || k.pengarang.toLowerCase().includes(q);
+    const matchText = !q ||
+      k.latin.toLowerCase().includes(q) ||
+      k.arab.includes(q) ||
+      k.pengarang.toLowerCase().includes(q) ||
+      k.fan.toLowerCase().includes(q);
     return matchFan && matchText;
   });
 
   const grid = document.getElementById("kitabGrid");
+  if (!filtered.length) {
+    grid.innerHTML = `
+      <div class="empty-state" style="grid-column: 1 / -1;">
+        <p style="margin-bottom:10px;">Tidak ada kitab yang cocok dengan pencarian "<b>${q}</b>".</p>
+        <button class="btn btn-primary" onclick="resetLibraryFilter()">Tampilkan Semua Kitab</button>
+      </div>
+    `;
+    return;
+  }
+
   grid.innerHTML = filtered.map(k => `
     <div class="card kitab-card" onclick="openKitab('${k.id}', 0)">
       <span class="fan-tag">${k.fan} • ${k.pages.length} Hal</span>
@@ -571,12 +757,18 @@ function setFan(fan) {
 function openKitab(kitabId, pageIdx = 0) {
   state.activeKitabId = kitabId;
   state.activePageIdx = pageIdx;
+  lastRead = { kitabId, pageIdx };
+  localStorage.setItem("turats_last_read", JSON.stringify(lastRead));
   switchTab("reader");
 }
 
 function renderReader() {
   const kitab = kitabs.find(k => k.id === state.activeKitabId) || kitabs[0];
   const page = kitab.pages[state.activePageIdx] || kitab.pages[0];
+  lastRead = { kitabId: kitab.id, pageIdx: state.activePageIdx };
+  localStorage.setItem("turats_last_read", JSON.stringify(lastRead));
+  updateLastReadBanner();
+
   document.getElementById("pageIndicator").innerText = `${kitab.latin} • Hal. ${page.hal}/${kitab.pages.length}`;
 
   const isBookmarked = bookmarks.some(b => b.kitabId === kitab.id && b.pageIdx === state.activePageIdx);
@@ -589,7 +781,7 @@ function renderReader() {
   document.getElementById("readerContent").innerHTML = `
     <div class="arabic-page">
       <div class="page-header">
-        <span><b>${kitab.latin}</b></span>
+        <span><b>${kitab.latin}</b> (${kitab.fan})</span>
         <span style="font-family:'Amiri',serif; font-size:16px;">${page.bab}</span>
       </div>
       <div class="arab-text">${displayedArab}</div>
@@ -694,6 +886,11 @@ function searchCorpus(query) {
   return results;
 }
 
+function quickSearch(term) {
+  document.getElementById("globalSearchInput").value = term;
+  runGlobalSearch();
+}
+
 function runGlobalSearch() {
   const q = document.getElementById("globalSearchInput").value;
   const container = document.getElementById("globalSearchResults");
@@ -708,7 +905,7 @@ function runGlobalSearch() {
   }
   container.innerHTML = matches.map(m => `
     <div class="card search-item" onclick="openKitab('${m.kitab.id}', ${m.pageIdx})">
-      <span class="fan-tag">${m.kitab.latin} • Hal. ${m.page.hal}</span>
+      <span class="fan-tag">${m.kitab.latin} (${m.kitab.fan}) • Hal. ${m.page.hal}</span>
       <div style="font-size:12px; color:var(--text-muted);">${m.page.bab}</div>
       <div class="arab-snippet">${m.page.arab}</div>
       <div style="font-size:13px;">${m.page.terjemah}</div>
@@ -730,12 +927,11 @@ async function askAI() {
   const chatBox = document.getElementById("aiChatBox");
   chatBox.innerHTML += `<div class="msg user">${question}</div>`;
 
-  // Retrieve top relevant local kitab pages (RAG context)
-  const tokens = question.toLowerCase().replace(/[?.,!]/g, "").split(/\s+/).filter(w => w.length > 3);
+  const tokens = question.toLowerCase().replace(/[?.,!]/g, "").split(/\s+/).filter(w => w.length > 2);
   const scored = [];
   kitabs.forEach(k => {
     k.pages.forEach((p, idx) => {
-      const hay = stripHarakat(`${p.bab} ${p.arab} ${p.makna} ${p.terjemah}`.toLowerCase());
+      const hay = stripHarakat(`${k.latin} ${k.fan} ${p.bab} ${p.arab} ${p.makna} ${p.terjemah}`.toLowerCase());
       let score = 0;
       tokens.forEach(t => { if (hay.includes(stripHarakat(t))) score++; });
       if (score > 0) scored.push({ score, kitab: k, page: p, pageIdx: idx });
@@ -833,6 +1029,14 @@ function toggleWorkerCode() {
   box.style.display = box.style.display === "none" ? "block" : "none";
 }
 
+function restoreDefaultKitabs() {
+  kitabs = [...DEFAULT_KITAB];
+  localStorage.setItem("turats_kitabs", JSON.stringify(kitabs));
+  renderLibrary();
+  updateKitabStats();
+  alert("Seluruh 9 kitab turats bawaan (Fikih, Nahwu, Tafsir, Hadis, Tasawuf, Tauhid) telah dimuat ulang!");
+}
+
 function importKitabJson() {
   try {
     const raw = document.getElementById("importJsonInput").value.trim();
@@ -849,6 +1053,7 @@ function importKitabJson() {
     localStorage.setItem("turats_kitabs", JSON.stringify(kitabs));
     document.getElementById("importJsonInput").value = "";
     renderLibrary();
+    updateKitabStats();
     alert("Kitab berhasil ditambahkan ke perpustakaan offline!");
   } catch (e) {
     alert("Gagal import JSON: " + e.message);

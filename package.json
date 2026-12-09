@@ -1,7 +1,7 @@
 {
   "name": "maktabah-turats",
-  "version": "2.0.0",
-  "description": "Aplikasi Perpustakaan Digital Kitab Turats, Pencarian Ibarat & Tanya AI Bahtsul Masail",
+  "version": "3.0.0",
+  "description": "Maktabah Turats: Perpustakaan Kitab Kuning (Fikih, Nahwu, Tafsir, Hadis, Tasawuf) & Tanya AI Bahtsul Masail",
   "main": "www/index.html",
   "scripts": {
     "build": "echo 'Static web ready'"

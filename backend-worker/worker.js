@@ -10,7 +10,6 @@ export default {
       return new Response(null, { headers: corsHeaders });
     }
 
-    // Health check endpoint untuk tombol "Tes Koneksi Worker" di aplikasi
     if (request.method === "GET") {
       return new Response(JSON.stringify({
         status: "online",
@@ -29,12 +28,11 @@ export default {
     }
 
     try {
-      const body = await request.json();
-      const { question, contexts, mode } = body;
+      const { question, contexts } = await request.json();
 
       if (!env.GEMINI_API_KEY) {
         return new Response(JSON.stringify({
-          error: "GEMINI_API_KEY belum disetel di Cloudflare Workers (Settings -> Variables and Secrets)."
+          error: "GEMINI_API_KEY belum diatur di Cloudflare Workers (Settings -> Variables and Secrets)."
         }), {
           status: 500,
           headers: { ...corsHeaders, "Content-Type": "application/json" }
@@ -53,20 +51,19 @@ export default {
         .join("\n\n");
 
       const systemInstruction = `Anda adalah perumus Bahtsul Masail pesantren dan pakar literatur kitab turats (kuning).
-Tugas Anda menjawab pertanyaan secara sistematis dengan format Bahtsul Masail berikut:
-1. **Rumusan Jawaban (Kesimpulan Hukum/Penjelasan):** Ringkas, jelas, dan langsung menjawab inti persoalan.
-2. **Ibarat / Ta'bir Kitab:** Kutip teks Arab asli yang relevan beserta terjemahannya.
-3. **Maraji' (Sumber Rujukan):** Sebutkan nama kitab, bab, dan nomor halamannya.
+Susun jawaban secara rapi dan jelas dengan format:
+1. **Rumusan Jawaban:** Penjelasan inti dan kesimpulan hukum/konsep.
+2. **Ibarat & Terjemah:** Kutipan teks Arab yang relevan beserta terjemahan Indonesianya.
+3. **Maraji' (Sumber Kitab):** Sebutkan nama kitab, bab, dan halamannya.
 
-Aturan ketat:
-- Prioritaskan rujukan dari REFERENSI KITAB LOKAL yang dikirimkan pengguna.
-- Jika rujukan lokal belum mencakup seluruh detail pertanyaan, Anda boleh melengkapinya dengan ta'bir kitab turats mu'tabar (seperti Fathul Mu'in, Fathul Wahhab, Al-Majmu', I'anatut Thalibin, Tafsir Jalalain, atau Alfiyah Ibnu Malik) dengan tetap menyebutkan nama kitab dan babnya secara akurat.
-- Jangan mengarang kutipan Arab palsu.`;
+Aturan:
+- Utamakan referensi kitab yang disertakan pada konteks pengguna.
+- Jika konteks lokal kurang lengkap, lengkapi dengan rujukan kitab turats mu'tabar yang sesuai (Fikih, Nahwu, Tafsir, Hadis, Tasawuf) tanpa mengarang teks Arab palsu.`;
 
-      const userPrompt = `REFERENSI KITAB LOKAL DARI APLIKASI:
-${contextText || "(Tidak ada rujukan lokal yang cocok untuk kata kunci ini)"}
+      const userPrompt = `REFERENSI KITAB DARI APLIKASI:
+${contextText || "(Tidak ada rujukan lokal yang cocok)"}
 
-PERTANYAAN PENGGUNA:
+PERTANYAAN:
 ${question}`;
 
       const geminiRes = await fetch(
@@ -75,19 +72,9 @@ ${question}`;
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            systemInstruction: {
-              parts: [{ text: systemInstruction }]
-            },
-            contents: [
-              {
-                role: "user",
-                parts: [{ text: userPrompt }]
-              }
-            ],
-            generationConfig: {
-              temperature: 0.25,
-              maxOutputTokens: 1500
-            }
+            systemInstruction: { parts: [{ text: systemInstruction }] },
+            contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+            generationConfig: { temperature: 0.25, maxOutputTokens: 1500 }
           })
         }
       );
@@ -95,19 +82,14 @@ ${question}`;
       const data = await geminiRes.json();
 
       if (!geminiRes.ok) {
-        const errMsg = data?.error?.message || "Gagal memanggil API Gemini";
-        return new Response(JSON.stringify({ error: errMsg }), {
+        return new Response(JSON.stringify({ error: data?.error?.message || "Gagal memanggil API Gemini" }), {
           status: geminiRes.status,
           headers: { ...corsHeaders, "Content-Type": "application/json" }
         });
       }
 
-      const answer = data?.candidates?.[0]?.content?.parts?.[0]?.text || "Maaf, AI tidak menghasilkan jawaban.";
-
-      return new Response(JSON.stringify({
-        answer,
-        usedLocalRefs: (contexts || []).length
-      }), {
+      const answer = data?.candidates?.[0]?.content?.parts?.[0]?.text || "Maaf, tidak ada jawaban dari AI.";
+      return new Response(JSON.stringify({ answer }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" }
       });
     } catch (err) {
