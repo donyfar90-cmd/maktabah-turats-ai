@@ -1,7 +1,21 @@
-# Maktabah Turats v3 — Perpustakaan Kitab Kuning & Bahtsul Masail AI
+# Maktabah Turats v4
 
-Paket siap build APK Android (Capacitor + GitHub Actions) dan backend **Cloudflare Workers + Gemini API (`GEMINI_API_KEY`)**:
-- **9 Kitab Bawaan Lintas Fan:** *Fathul Qarib al-Mujib* & *Safinatun Najah* (Fikih), *Matan al-Jurumiyah* & *Nadham al-'Imrithi* (Nahwu), *Tafsir al-Jalalain* (Tafsir), *Al-Arba'in an-Nawawiyah* (Hadis), *Al-Hikam al-'Atha'iyyah* & *Ta'lim al-Muta'allim* (Tasawuf), serta *Nadham Aqidatul Awam* (Tauhid).
-- **Lanjutkan Mengaji Terakhir:** Banner otomatis menyimpan posisi kitab dan halaman terakhir dibaca.
-- **Pencarian Cepat & Lintas Kitab:** Dilengkapi tombol kata kunci cepat (`النية`, `الكلام`, `Tawhid`, `Zikir & Hati`, `Al-Qur'an`) serta tombol **Reset** pada Rak Kitab.
-- **Tanya AI Bahtsul Masail:** Terhubung ke Cloudflare Worker (`backend-worker/worker.js`) dengan `GEMINI_API_KEY` dan dilengkapi tombol **Tes Koneksi Worker**.
+Pembaca kitab turats offline (web/PWA + APK Android via Capacitor) dengan pencarian lintas kitab dan Tanya AI (Cloudflare Worker + Gemini).
+
+## Fitur
+- **Rak kitab**: kelompok per fan, filter, urutan, favorit, edit info, ekspor/hapus per kitab.
+- **Pembaca**: banyak tab kitab, daftar isi, slider & loncat halaman, swipe/panah keyboard, harakat on/off, makna & terjemah, tampilan nadham per bait, ukuran huruf/tinggi baris, tema terang/sepia/gelap, cari di halaman, salin/bagikan.
+- **Catatan & sorotan** (4 warna), **penanda**, **riwayat**, **hasil pencarian tersimpan**.
+- **Pencarian lintas kitab**: abaikan harakat & variasi huruf Arab; mode frasa persis / semua kata / salah satu kata; filter fan; cakupan Arab/terjemah; sorot hasil.
+- **Impor kitab**: JSON, TXT/HTML (penanda halaman `[ص: 12]` / `[Page 12]` otomatis dipecah), banyak berkas sekaligus, seret-lepas.
+- **Backup/restore** seluruh data; penyimpanan kitab di IndexedDB (besar, offline).
+- **Tanya AI**: RAG lokal + Gemini lewat Worker; riwayat percakapan tersimpan.
+
+## Menjalankan
+- Web: `npm run serve` lalu buka http://localhost:8080 (PWA bisa di-install).
+- APK: push ke GitHub → Actions → *Build Maktabah Turats APK*.
+- AI: deploy `backend-worker/worker.js` ke Cloudflare Workers, set secret `GEMINI_API_KEY` (opsional `GEMINI_MODEL`, `ALLOWED_ORIGIN`), tempel URL di Lainnya → Pengaturan.
+
+## Catatan
+- Kitab bawaan hanya **cuplikan**. Untuk perpustakaan lengkap, ekspor teks kitab dari sumber Anda sendiri lalu impor.
+- Google Fonts (Amiri) dimuat dari internet; offline aplikasi memakai font Arab bawaan perangkat.

@@ -1,10 +1,11 @@
 {
   "name": "maktabah-turats",
-  "version": "3.0.0",
-  "description": "Maktabah Turats: Perpustakaan Kitab Kuning (Fikih, Nahwu, Tafsir, Hadis, Tasawuf) & Tanya AI Bahtsul Masail",
+  "version": "4.0.0",
+  "description": "Maktabah Turats: pembaca kitab kuning offline, pencarian lintas kitab, catatan, dan Tanya AI Bahtsul Masail",
   "main": "www/index.html",
   "scripts": {
-    "build": "echo 'Static web ready'"
+    "build": "echo 'Static web ready'",
+    "serve": "npx http-server www -p 8080 -c-1"
   },
   "dependencies": {
     "@capacitor/android": "^6.1.0",
